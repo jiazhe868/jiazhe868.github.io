@@ -4,30 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zhe Jia · AI scientist and seismologist</title>
-<meta name="description" content="Zhe Jia, Research Assistant Professor at UT Austin. Training language models end to end, from pretraining to reinforcement learning, building sim-to-real models for sensor arrays, and studying how large earthquakes rupture.">
+<meta name="description" content="Zhe Jia is a Research Assistant Professor at UT Austin. Research: language models from pretraining to reinforcement learning, sim-to-real models for sensor arrays, and the rupture of large earthquakes.">
 <meta name="author" content="Zhe Jia">
 <link rel="canonical" href="https://jiazhe868.github.io/">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Zhe Jia">
 <meta property="og:title" content="Zhe Jia · AI scientist and seismologist">
-<meta property="og:description" content="Zhe Jia, Research Assistant Professor at UT Austin. Training language models end to end, from pretraining to reinforcement learning, building sim-to-real models for sensor arrays, and studying how large earthquakes rupture.">
+<meta property="og:description" content="Zhe Jia is a Research Assistant Professor at UT Austin. Research: language models from pretraining to reinforcement learning, sim-to-real models for sensor arrays, and the rupture of large earthquakes.">
 <meta property="og:url" content="https://jiazhe868.github.io/">
 <meta property="og:image" content="https://jiazhe868.github.io/static/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0f12" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F5F0">
 <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/static/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/static/css/site.css?v=20261120">
-<script>
-  (function () {
-    try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
-  })();
-</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/static/css/site.css?v=20261204">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,8 +41,8 @@
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Zhe Jia, home"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" focusable="false">
-<circle cx="16" cy="16" r="14.2" fill="var(--surface)" stroke="currentColor" stroke-width="1.8"/>
-<path d="M16 16 L16 1.8 A14.2 14.2 0 0 1 30.2 16 Z M16 16 L16 30.2 A14.2 14.2 0 0 1 1.8 16 Z" fill="var(--accent)" transform="rotate(-28 16 16)"/>
+<circle cx="16" cy="16" r="14.2" fill="var(--bg)" stroke="currentColor" stroke-width="1.8"/>
+<path d="M16 16 L16 1.8 A14.2 14.2 0 0 1 30.2 16 Z M16 16 L16 30.2 A14.2 14.2 0 0 1 1.8 16 Z" fill="currentColor" transform="rotate(-28 16 16)"/>
 <circle cx="16" cy="16" r="14.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
 </svg><span>Zhe Jia</span></a>
     <div class="header-actions">
@@ -60,7 +54,6 @@
         <a href="/teaching/">Teaching</a>
         <a href="/cv/">CV</a>
       </nav>
-      <button class="icon-btn theme-toggle" type="button" aria-label="Switch between light and dark theme"><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
       <button class="icon-btn menu-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
     </div>
   </div>
@@ -99,61 +92,84 @@
   <div class="wrap">
     <div class="section-head">
       <span class="label">Language models</span>
-      <h2>The full LLM lifecycle, built from scratch</h2>
-      <p>Three open repositories cover every stage of a language model, from crawling the data to reinforcement learning on a 24-GPU cluster. Every number is measured, and every failure is written down with its evidence.</p>
+      <h2>The LLM lifecycle in four open repositories</h2>
+      <p>Four repositories cover pretraining, mid-training, fine-tuning, and reinforcement learning. The work starts with a 113M-parameter GPT on two GPUs and ends with Qwen3.5-9B on a 24-GPU cluster. Every number is measured, and each write-up records its failures with the evidence.</p>
     </div>
-    <div class="stages">
-      <article class="stage">
-        <span class="label">Stage 1 · Pretraining</span>
-        <h3>nanoGPT-Seis</h3>
-        <div class="repo">jiazhe868/nanogpt-seis</div>
-        <a class="thumb zoom" href="/assets/img/llm/pretrain-scaling.webp" data-caption="IsoFLOP profiles and the compute-optimal frontier from 25 muP runs."><img src="/assets/img/llm/pretrain-scaling.webp" alt="IsoFLOP profiles and the compute-optimal frontier from 25 muP runs." loading="lazy" width="1800" height="709"></a>
-        <p>A 113M-parameter GPT pretrained from scratch on earthquake science and general text, with a crawler, MinHash deduplication, a BPE tokenizer, a GQA and RoPE decoder, two-GPU DDP training, and a scaling-law sweep.</p>
+    <ol class="stages">
+      <li class="stage">
+        <div>
+          <span class="label">Stage 1 · Pretraining</span>
+          <h3><a href="/llm/#stage-1-pretraining">nanoGPT-Seis</a></h3>
+          <div class="repo">jiazhe868/nanogpt-seis</div>
+        </div>
+        <div>
+          <p>A 113M-parameter GPT, pretrained from scratch on earthquake science and general text. The repository holds the crawler, MinHash deduplication, a BPE tokenizer, a GQA and RoPE decoder, two-GPU DDP training, and a scaling-law sweep.</p>
+          <div class="links">
+<a href="https://github.com/jiazhe868/nanogpt-seis"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Code</a><a href="https://huggingface.co/jiazhe868/nanogpt_seis"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M8 14.2s1.5 2.3 4 2.3 4-2.3 4-2.3"/><path d="M9 9.5h.01"/><path d="M15 9.5h.01"/></svg>Model</a><a href="/llm/#stage-1-pretraining"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Write-up</a>          </div>
+        </div>
         <dl class="kv">
-<div><dt>Parameters</dt><dd>113M</dd></div><div><dt>Training tokens</dt><dd>822.7M</dd></div><div><dt>Hardware</dt><dd>2× A30, 6.5 h</dd></div><div><dt>Optimal size</dt><dd>N ∝ C<sup>0.69</sup></dd></div>        </dl>
-        <div class="links">
-<a href="https://github.com/jiazhe868/nanogpt-seis"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Code</a><a href="https://huggingface.co/jiazhe868/nanogpt_seis"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M8 14.2s1.5 2.3 4 2.3 4-2.3 4-2.3"/><path d="M9 9.5h.01"/><path d="M15 9.5h.01"/></svg>Model</a>        </div>
-      </article>
-      <article class="stage">
-        <span class="label">Stage 2 · Post-training</span>
-        <h3>nanoGPT-Seis-Posttrain</h3>
-        <div class="repo">jiazhe868/nanogpt-seis-posttrain</div>
-        <a class="thumb zoom" href="/assets/img/llm/post-general-models.webp" data-caption="The 113M model against general Qwen models on held-out seismology questions."><img src="/assets/img/llm/post-general-models.webp" alt="The 113M model against general Qwen models on held-out seismology questions." loading="lazy" width="1800" height="742"></a>
-        <p>SFT and GRPO-style RL with programmatic verifiers, then executed equations so that an interpreter does the arithmetic. Held-out accuracy on numerical seismology questions rose from 4.7% to 27.9%.</p>
+<div><dt>Parameters</dt><dd>113M</dd></div><div><dt>Corpus</dt><dd>822.7M tokens</dd></div><div><dt>Hardware</dt><dd>2× A30, 6.5 h</dd></div><div><dt>Optimal size</dt><dd>N ∝ C<sup>0.69</sup></dd></div>        </dl>
+      </li>
+      <li class="stage">
+        <div>
+          <span class="label">Stage 2 · Post-training at 113M</span>
+          <h3><a href="/llm/#stage-2-post-training-at-113m">nanoGPT-Seis-Posttrain</a></h3>
+          <div class="repo">jiazhe868/nanogpt-seis-posttrain</div>
+        </div>
+        <div>
+          <p>SFT and GRPO-style RL with programmatic verifiers, followed by executed equations: the model writes the derivation and an interpreter does the arithmetic. Held-out accuracy on numerical seismology questions rose from 4.7% to 27.9%.</p>
+          <div class="links">
+<a href="https://github.com/jiazhe868/nanogpt-seis-posttrain"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Code</a><a href="https://huggingface.co/jiazhe868/nanogpt_seis_posttrain"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M8 14.2s1.5 2.3 4 2.3 4-2.3 4-2.3"/><path d="M9 9.5h.01"/><path d="M15 9.5h.01"/></svg>Model</a><a href="/llm/#stage-2-post-training-at-113m"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Write-up</a>          </div>
+        </div>
         <dl class="kv">
-<div><dt>Held-out accuracy</dt><dd>4.7% → 27.9%</dd></div><div><dt>vs Qwen3.5-2B</dt><dd>+10.4 points</dd></div><div><dt>Teacher</dt><dd>Qwen3.8-27B on 2 GPUs</dd></div><div><dt>Pitfalls documented</dt><dd>15</dd></div>        </dl>
-        <div class="links">
-<a href="https://github.com/jiazhe868/nanogpt-seis-posttrain"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Code</a><a href="https://huggingface.co/jiazhe868/nanogpt_seis_posttrain"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M8 14.2s1.5 2.3 4 2.3 4-2.3 4-2.3"/><path d="M9 9.5h.01"/><path d="M15 9.5h.01"/></svg>Model</a>        </div>
-      </article>
-      <article class="stage">
-        <span class="label">Stage 3 · Scale-up</span>
-        <h3>qwen-seis-posttrain</h3>
-        <div class="repo">jiazhe868/qwen-seis-posttrain</div>
-        <a class="thumb zoom" href="/assets/img/llm/qwen-samples.webp" data-caption="Where the answers go after SFT and RL on two numerical test sets."><img src="/assets/img/llm/qwen-samples.webp" alt="Where the answers go after SFT and RL on two numerical test sets." loading="lazy" width="1800" height="668"></a>
-        <p>Full-parameter SFT and multi-task RL of Qwen3.5-9B with verl, Megatron, and vLLM on 8 nodes of 3 A100 GPUs, with frozen test sets, two judges, contamination checks, and an account of 27 failures.</p>
+<div><dt>Held-out accuracy</dt><dd>4.7% → 27.9%</dd></div><div><dt>Lead over Qwen3.5-2B</dt><dd>+10.4 points</dd></div><div><dt>Teacher</dt><dd>Qwen3.8-27B on 2 GPUs</dd></div><div><dt>Pitfalls documented</dt><dd>15</dd></div>        </dl>
+      </li>
+      <li class="stage">
+        <div>
+          <span class="label">Stage 3 · Mid-training</span>
+          <h3><a href="/llm/#stage-3-mid-training-qwen35">qwen-midtrain</a></h3>
+          <div class="repo">jiazhe868/qwen-midtrain</div>
+        </div>
+        <div>
+          <p>A study of mid-training on the Qwen3.5 base models from 0.8B to 9B. Public text improved no model. Worked solutions from a 27B teacher raised few-shot scores at every size, and the gain after a fine-tune shrank as the model grew.</p>
+          <div class="links">
+<a href="https://github.com/jiazhe868/qwen-midtrain"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Code</a><a href="https://huggingface.co/datasets/jiazhe868/qwen-midtrain-data"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>Data</a><a href="https://huggingface.co/jiazhe868/qwen-midtrain-checkpoints"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M8 14.2s1.5 2.3 4 2.3 4-2.3 4-2.3"/><path d="M9 9.5h.01"/><path d="M15 9.5h.01"/></svg>Checkpoints</a><a href="/llm/#stage-3-mid-training-qwen35"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Write-up</a>          </div>
+        </div>
         <dl class="kv">
-<div><dt>D-Num-hard</dt><dd>62.0 → 70.1</dd></div><div><dt>GPQA Diamond</dt><dd>56.6 → 74.2</dd></div><div><dt>Tokens per answer</dt><dd>−62%</dd></div><div><dt>Cluster</dt><dd>24 × A100-40GB</dd></div>        </dl>
-        <div class="links">
-<a href="https://github.com/jiazhe868/qwen-seis-posttrain"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Code</a><a href="/llm/#stage-3-post-training-qwen35-9b"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Write-up</a>        </div>
-      </article>
-    </div>
+<div><dt>Model sizes</dt><dd>0.8B, 2B, 4B, 9B</dd></div><div><dt>Teacher solutions kept</dt><dd>45,177</dd></div><div><dt>GSM8K gain, few-shot</dt><dd>+6.8, +4.3, +1.4, +5.3</dd></div><div><dt>GSM8K gain, fine-tuned</dt><dd>+5.7, +5.6, +2.4, −0.1</dd></div>        </dl>
+      </li>
+      <li class="stage">
+        <div>
+          <span class="label">Stage 4 · Post-training at 9B</span>
+          <h3><a href="/llm/#stage-4-post-training-qwen35-9b">qwen-seis-posttrain</a></h3>
+          <div class="repo">jiazhe868/qwen-seis-posttrain</div>
+        </div>
+        <div>
+          <p>Full-parameter SFT and multi-task RL of Qwen3.5-9B with verl, Megatron, and vLLM on 8 nodes of 3 A100 GPUs. The first RL run collapsed after step 20. A redesigned run trained for 110 steps and raised the hardest test set from 68.1 to 86.5.</p>
+          <div class="links">
+<a href="https://github.com/jiazhe868/qwen-seis-posttrain"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Code</a><a href="https://huggingface.co/jiazhe868/Qwen3.5-9B-Seis-RL-v2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M8 14.2s1.5 2.3 4 2.3 4-2.3 4-2.3"/><path d="M9 9.5h.01"/><path d="M15 9.5h.01"/></svg>Model</a><a href="/llm/#stage-4-post-training-qwen35-9b"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Write-up</a>          </div>
+        </div>
+        <dl class="kv">
+<div><dt>D-Num-hard</dt><dd>62.0 → 86.5</dd></div><div><dt>GPQA Diamond</dt><dd>56.6 → 77.5</dd></div><div><dt>Tokens per answer</dt><dd>−65%</dd></div><div><dt>Cluster</dt><dd>24 × A100-40GB</dd></div>        </dl>
+      </li>
+    </ol>
     <div class="section-foot"><a class="arrow-link" href="/llm/">Read the full write-up<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
   </div>
 </section>
 
-<section class="section section--alt" id="sensoformer">
+<section class="section" id="sensoformer">
   <div class="wrap">
     <div class="feature">
       <figure class="feature-media">
-        <a class="frame zoom" href="/assets/img/sensoformer/architecture.webp" data-caption="The Sensoformer architecture and its two-stage training pipeline." style="display:block"><img src="/assets/img/sensoformer/architecture.webp" alt="The Sensoformer architecture and its two-stage training pipeline." loading="lazy" width="1800" height="1057"></a>
+        <a class="frame zoom" href="/assets/img/sensoformer/architecture.webp" data-caption="The Sensoformer architecture and its two-stage training pipeline."><img src="/assets/img/sensoformer/architecture.webp" alt="The Sensoformer architecture and its two-stage training pipeline." loading="lazy" width="1800" height="1057"></a>
         <figcaption>The Sensoformer architecture and its two-stage training pipeline.</figcaption>
       </figure>
       <div class="feature-body">
         <span class="label">Scientific machine learning</span>
         <h2>Sensoformer</h2>
-        <p>A set transformer that reads seismograms from any set of stations and returns an earthquake's magnitude and focal mechanism in one forward pass. Physics-structured domain randomization lets it learn from 100,000 simulations and transfer to real data.</p>
+        <p>Sensoformer is a set transformer. It reads seismograms from any set of stations and returns an earthquake's magnitude and focal mechanism in one forward pass. Physics-structured domain randomization lets it learn from 100,000 simulations and transfer to real data.</p>
         <ul>
-<li><strong>19.7°</strong> median error on held-out real earthquakes, equal to the uncertainty of the catalog labels</li><li><strong>78%</strong> smaller gap between simulated and real embeddings after domain randomization</li><li><strong>10%</strong> of the real labels outperform training from scratch on all of them</li><li><strong>+31.8%</strong> more reliable focal mechanisms across the Southern California catalog</li>        </ul>
+<li><strong>19.7°</strong> median error on held-out real earthquakes, equal to the uncertainty of the catalog labels</li><li><strong>78%</strong> smaller gap between simulated and real embeddings after domain randomization</li><li><strong>10%</strong> of the real labels beat a model trained from scratch on all of them</li><li><strong>+31.8%</strong> more reliable focal mechanisms across the Southern California catalog</li>        </ul>
         <div class="btn-row">
 <a class="btn" href="/sensoformer/">Project page<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="btn btn--ghost" href="https://arxiv.org/abs/2601.06320">arXiv<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="btn btn--ghost" href="https://github.com/jiazhe868/Sensoformer">Code<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>        </div>
       </div>
@@ -164,15 +180,15 @@
   <div class="wrap">
     <div class="feature feature--flip">
       <figure class="feature-media">
-        <a class="frame zoom" href="/assets/img/submit/concept.webp" data-caption="A large earthquake as a few subevents, and how stations in different directions see them." style="display:block"><img src="/assets/img/submit/concept.webp" alt="A large earthquake as a few subevents, and how stations in different directions see them." loading="lazy" width="1800" height="617"></a>
-        <figcaption>A large earthquake as a few subevents, and how stations in different directions see them.</figcaption>
+        <a class="frame zoom" href="/assets/img/submit/concept.webp" data-caption="The 2025 Kamchatka earthquake as seven subevents, and how stations in different directions see them."><img src="/assets/img/submit/concept.webp" alt="The 2025 Kamchatka earthquake as seven subevents, and how stations in different directions see them." loading="lazy" width="1800" height="617"></a>
+        <figcaption>The 2025 Kamchatka earthquake as seven subevents, and how stations in different directions see them.</figcaption>
       </figure>
       <div class="feature-body">
         <span class="label">Earthquake source inversion</span>
         <h2>SubMIT</h2>
-        <p>Bayesian subevent inversion for large earthquakes, and the method behind my studies of the Fiji, Ridgecrest, South Sandwich Islands, Noto, and Calama earthquakes. One command goes from downloaded waveforms to subevent models with uncertainties.</p>
+        <p>SubMIT describes a large earthquake as a few subevents and finds them with Bayesian sampling. It is the method behind my studies of the Fiji, Ridgecrest, South Sandwich Islands, Noto, and Calama earthquakes. One command goes from downloaded waveforms to subevent models with uncertainties.</p>
         <ul>
-<li><strong>Parallel MCMC</strong> over the time, location, depth, and duration of each subevent, with moment tensors solved exactly</li><li><strong>Automatic choice</strong> of the number of subevents, with a check that the choice is stable</li><li><strong>Teleseismic and regional</strong> waveforms, with exact timing for each subevent</li>        </ul>
+<li><strong>Parallel MCMC</strong> over the time, location, depth, and duration of each subevent, with moment tensors solved exactly</li><li><strong>The Akaike criterion</strong> selects the number of subevents. An extra subevent must lower the misfit by about 5%.</li><li><strong>Teleseismic and regional</strong> waveforms, with exact timing for each subevent</li>        </ul>
         <div class="btn-row">
 <a class="btn" href="/submit/">About SubMIT<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="btn btn--ghost" href="https://github.com/jiazhe868/SubMIT">Code<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>        </div>
       </div>
@@ -185,7 +201,7 @@
     <div class="section-head">
       <span class="label">Earthquake research</span>
       <h2>How large earthquakes break</h2>
-      <p>Plain-language summaries of my earthquake studies, from the 2023 Turkey doublet to deep earthquakes 600 km below Fiji, with figures from each paper.</p>
+      <p>The gallery summarizes my earthquake studies in plain language, from the 2023 Turkey doublet to deep earthquakes 600 km below Fiji. Each entry shows figures from the paper.</p>
     </div>
     <div class="quake-grid">
       <a class="quake-card" href="/earthquakes/#turkey2023">
@@ -193,7 +209,7 @@
         <div class="meta"><div class="when">Feb 2023 · Mw 7.8 and 7.7</div><h3>Kahramanmaraş, Turkey</h3></div>
       </a>
       <a class="quake-card" href="/earthquakes/#calama2024">
-        <div class="img"><img src="/assets/img/quakes/calama2024-fig6.webp" alt="The rupture began in the cold core of the sinking plate and stepped down through five patches, crossing the 650 °C line into hotter rock." loading="lazy" width="1015" height="928"></div>
+        <div class="img"><img src="/assets/img/quakes/calama2024-fig6.webp" alt="The rupture began in the cold core of the sinking plate and stepped down through five patches and crossed the 650 °C line into hotter rock." loading="lazy" width="1015" height="928"></div>
         <div class="meta"><div class="when">Jul 2024 · Mw 7.4 · 125–174 km deep</div><h3>Calama, Chile</h3></div>
       </a>
       <a class="quake-card" href="/earthquakes/#deepeq2025">
@@ -225,38 +241,92 @@
   </div>
 </section>
 
-<section class="section section--alt" id="about">
+<section class="section" id="code">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">Open source</span>
+      <h2>Code and models</h2>
+      <p>All of the code is public on <a href="https://github.com/jiazhe868">GitHub</a>. Model weights and datasets are on <a href="https://huggingface.co/jiazhe868">Hugging Face</a>.</p>
+    </div>
+    <ul class="repos">
+      <li>
+        <a class="name" href="https://github.com/jiazhe868/nanogpt-seis">nanogpt-seis</a>
+        <p>A 113M-parameter GPT for earthquake science, pretrained from scratch, with every step from the crawler to a scaling-law sweep.</p>
+        <span class="area">Language models</span>
+      </li>
+      <li>
+        <a class="name" href="https://github.com/jiazhe868/nanogpt-seis-posttrain">nanogpt-seis-posttrain</a>
+        <p>SFT, GRPO-style RL, and executed equations for the 113M model, with 15 documented pitfalls.</p>
+        <span class="area">Language models</span>
+      </li>
+      <li>
+        <a class="name" href="https://github.com/jiazhe868/qwen-midtrain">qwen-midtrain</a>
+        <p>A mid-training study of the Qwen3.5 base models from 0.8B to 9B, on public text and on distilled solutions.</p>
+        <span class="area">Language models</span>
+      </li>
+      <li>
+        <a class="name" href="https://github.com/jiazhe868/qwen-seis-posttrain">qwen-seis-posttrain</a>
+        <p>SFT and multi-task RL of Qwen3.5-9B on a 24-GPU cluster with verl, Megatron, and vLLM.</p>
+        <span class="area">Language models</span>
+      </li>
+      <li>
+        <a class="name" href="https://github.com/jiazhe868/Sensoformer">Sensoformer</a>
+        <p>A set transformer for earthquake magnitude and focal mechanism, pretrained on simulations.</p>
+        <span class="area">Machine learning</span>
+      </li>
+      <li>
+        <a class="name" href="https://github.com/jiazhe868/SubMIT">SubMIT</a>
+        <p>Bayesian subevent inversion of large earthquakes from teleseismic and regional waveforms.</p>
+        <span class="area">Earthquake sources</span>
+      </li>
+      <li>
+        <a class="name" href="https://github.com/jiazhe868/EGF-Directivity-Analysis">EGF-Directivity-Analysis</a>
+        <p>Rupture directivity of small earthquakes from energy envelopes and empirical Green's functions.</p>
+        <span class="area">Earthquake sources</span>
+      </li>
+      <li>
+        <a class="name" href="https://github.com/jiazhe868/source_time_function_deconvolution">source_time_function_deconvolution</a>
+        <p>Source time functions from empirical Green's functions by non-negative deconvolution.</p>
+        <span class="area">Earthquake sources</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="about">
   <div class="wrap two-col">
     <div>
-      <div class="section-head" style="margin-bottom: 20px">
+      <div class="section-head section-head--tight">
         <span class="label">About</span>
         <h2>Research and background</h2>
       </div>
-      <div class="prose"><p>I am a Research Assistant Professor at the University of Texas Institute for Geophysics (UTIG), where I lead a group working on machine learning for physical systems and on earthquake physics. Before joining UT Austin in 2024, I was a Cecil H. and Ida M. Green Postdoctoral Fellow at Scripps Institution of Oceanography, UC San Diego. I received my PhD in geophysics from Caltech in 2022, and my BS and MS from the University of Science and Technology of China, where I studied in the School for the Gifted Young.</p>
-<p>My current work is on language models and scientific machine learning: pretraining and post-training LLMs, sim-to-real learning for sensor arrays, and neural surrogates for physical simulations. My earthquake research uses Bayesian inversion, high-performance computing, and dynamic rupture simulation to work out how large earthquakes start, grow, and stop. My publications include 23 papers and preprints, two of them in <em>Science</em>, with more than 1,300 citations.</p>
-<p>I teach Environmental and Earthquake Seismology and Frontiers in Earthquake Physics at UT Austin and advise PhD students and postdocs. <a href="/teaching/">Teaching and mentoring</a> · <a href="/publications/">Publications</a> · <a href="/assets/pdf/CV_Zhe.pdf">CV</a></p></div>
+      <div class="prose"><p>I am a Research Assistant Professor at the University of Texas Institute for Geophysics (UTIG). My group works on machine learning for physical systems and on earthquake physics. I joined UT Austin in 2024. Before that, I was a Cecil H. and Ida M. Green Postdoctoral Fellow at Scripps Institution of Oceanography, UC San Diego. I received my PhD in geophysics from Caltech in 2022. My BS and MS are from the University of Science and Technology of China, where I studied in the School for the Gifted Young.</p>
+<p>My current work is on language models and scientific machine learning. It covers the pretraining, mid-training, and post-training of LLMs, sim-to-real learning for sensor arrays, and neural surrogates for physical simulations. My earthquake research uses Bayesian inversion, high-performance computing, and dynamic rupture simulation to work out how large earthquakes start, grow, and stop. My publications include 23 papers and preprints, two of them in <em>Science</em>, with more than 1,300 citations.</p>
+<p>I teach Environmental and Earthquake Seismology and Frontiers in Earthquake Physics at UT Austin, and I advise PhD students and postdocs. <a href="/teaching/">Teaching and mentoring</a> · <a href="/publications/">Publications</a> · <a href="/assets/pdf/CV_Zhe.pdf">CV</a></p></div>
     </div>
     <div id="news">
-      <div class="section-head" style="margin-bottom: 20px">
+      <div class="section-head section-head--tight">
         <span class="label">News</span>
         <h2>Recent</h2>
       </div>
       <ul class="news">
-        <li><time datetime="2026-11-16">Nov 2026</time><p>Released <a href="https://github.com/jiazhe868/qwen-seis-posttrain">qwen-seis-posttrain</a>: SFT and multi-task RL of <strong>Qwen3.5-9B</strong> on 24 A100 GPUs with verl and Megatron, with every result and failure documented. <a href="/llm/#stage-3-post-training-qwen35-9b">Write-up</a>.</p></li>
-        <li><time datetime="2026-11-16">Nov 2026</time><p>Released <strong>SubMIT v3</strong>, a fully automated subevent inversion pipeline that goes from downloaded waveforms to final figures. <a href="https://github.com/jiazhe868/SubMIT">Code</a> · <a href="/submit/">About</a>.</p></li>
-        <li><time datetime="2026-10-29">Oct 2026</time><p>Released <a href="https://github.com/jiazhe868/nanogpt-seis">nanoGPT-Seis</a> and <a href="https://github.com/jiazhe868/nanogpt-seis-posttrain">nanoGPT-Seis-Posttrain</a>: a 113M GPT pretrained from scratch on earthquake science, then post-trained with SFT and GRPO. <a href="/llm/">Write-up</a>.</p></li>
+        <li><time datetime="2026-11-28">Nov 2026</time><p><a href="https://github.com/jiazhe868/qwen-midtrain">qwen-midtrain</a> is public. The study mid-trains the <strong>Qwen3.5</strong> base models from 0.8B to 9B. Public text improved no model. Distilled solutions raised few-shot scores, and the gain after a fine-tune shrank as the model grew. <a href="/llm/#stage-3-mid-training-qwen35">Write-up</a>.</p></li>
+        <li><time datetime="2026-11-22">Nov 2026</time><p>A redesigned RL run raised <strong>Qwen3.5-9B</strong> from 68.1% to 86.5% on the hardest seismology test set. The weights are on <a href="https://huggingface.co/jiazhe868/Qwen3.5-9B-Seis-RL-v2">Hugging Face</a>. <a href="/llm/#stage-4-post-training-qwen35-9b">Write-up</a>.</p></li>
+        <li><time datetime="2026-11-16">Nov 2026</time><p><a href="https://github.com/jiazhe868/qwen-seis-posttrain">qwen-seis-posttrain</a> is public: SFT and multi-task RL of <strong>Qwen3.5-9B</strong> on 24 A100 GPUs with verl and Megatron. The write-up documents every result and failure. <a href="/llm/#stage-4-post-training-qwen35-9b">Write-up</a>.</p></li>
+        <li><time datetime="2026-11-16">Nov 2026</time><p><strong>SubMIT v3</strong> is public. One command goes from downloaded waveforms to subevent models and figures, and the Akaike criterion selects the number of subevents. <a href="https://github.com/jiazhe868/SubMIT">Code</a> · <a href="/submit/">About</a>.</p></li>
+        <li><time datetime="2026-10-29">Oct 2026</time><p><a href="https://github.com/jiazhe868/nanogpt-seis">nanoGPT-Seis</a> and <a href="https://github.com/jiazhe868/nanogpt-seis-posttrain">nanoGPT-Seis-Posttrain</a> are public: a 113M GPT pretrained from scratch on earthquake science, then post-trained with SFT and GRPO. <a href="/llm/">Write-up</a>.</p></li>
         <li><time datetime="2026-10-08">Oct 2026</time><p><strong>Sensoformer</strong> code, weights, and training data are public on <a href="https://github.com/jiazhe868/Sensoformer">GitHub</a> and <a href="https://huggingface.co/jiazhe868/sensoformer">Hugging Face</a>.</p></li>
-        <li><time datetime="2026-05-05">May 2026</time><p>Our study of the <strong>2025 Mw 8.8 Kamchatka earthquake</strong>, led by PhD student Junpeng Li, is published in <em>Geophysical Research Letters</em>.</p></li>
-        <li><time datetime="2026-01-29">Jan 2026</time><p>A 3D model of the Izu-Bonin-Mariana subduction zone that links slab dynamics to earthquakes, led by Yida Li, is published in <em>Earth and Planetary Science Letters</em>.</p></li>
       </ul>
       <details class="news-more">
         <summary>Earlier news</summary>
         <ul class="news">
+          <li><time datetime="2026-05-05">May 2026</time><p>Our study of the <strong>2025 Mw 8.8 Kamchatka earthquake</strong>, led by PhD student Junpeng Li, is published in <em>Geophysical Research Letters</em>.</p></li>
+          <li><time datetime="2026-01-29">Jan 2026</time><p>A 3D model of the Izu-Bonin-Mariana subduction zone that links slab dynamics to earthquakes, led by Yida Li, is published in <em>Earth and Planetary Science Letters</em>.</p></li>
           <li><time datetime="2026-01-12">Jan 2026</time><p><strong>Sensoformer</strong>, a sim-to-real model for irregular sensor arrays, is on <a href="https://arxiv.org/abs/2601.06320">arXiv</a>.</p></li>
-          <li><time datetime="2025-12-27">Dec 2025</time><p>Our method for measuring rupture directivity of small earthquakes from energy envelopes is published in <em>JGR: Solid Earth</em>.</p></li>
+          <li><time datetime="2025-12-27">Dec 2025</time><p>Our method to measure the rupture directivity of small earthquakes from energy envelopes is published in <em>JGR: Solid Earth</em>.</p></li>
           <li><time datetime="2025-08-30">Aug 2025</time><p>Our study of the <strong>2024 Mw 7.4 Calama earthquake</strong> is published in <em>Nature Communications</em> and featured by <a href="https://www.jsg.utexas.edu/news/2025/09/researchers-discover-mechanism-that-can-ramp-up-magnitude-of-certain-earthquakes/">Jackson School of Geosciences News</a>.</p></li>
           <li><time datetime="2025-06-01">Jun 2025</time><p>Our study of how large deep earthquakes grow is published in <em>AGU Advances</em> and featured as an <a href="https://eos.org/editor-highlights/shedding-light-on-the-mysteries-of-deep-earthquakes"><em>Eos</em> Editors' Highlight</a>.</p></li>
-          <li><time datetime="2024-08-01">Aug 2024</time><p>Joined the <strong>University of Texas Institute for Geophysics</strong> as a Research Assistant Professor.</p></li>
+          <li><time datetime="2024-08-01">Aug 2024</time><p>I joined the <strong>University of Texas Institute for Geophysics</strong> as a Research Assistant Professor.</p></li>
           <li><time datetime="2023-08-03">Aug 2023</time><p>Our study of the <strong>2023 Kahramanmaraş, Turkey, earthquake doublet</strong> is published in <em>Science</em> as the issue cover, with coverage in <a href="https://today.ucsd.edu/story/the-unexpected-physics-behind-turkeys-devastating-2023-earthquakes">UC San Diego Today</a>.</p></li>
         </ul>
       </details>
@@ -270,7 +340,7 @@
     <p>Zhe Jia · UT Austin · <a href="mailto:jiazhe868@gmail.com">jiazhe868@gmail.com</a></p>
     <div class="foot-links">
 <a href="https://github.com/jiazhe868">GitHub</a><a href="https://scholar.google.com/citations?user=aDY5pnkAAAAJ&amp;hl=en">Google Scholar</a><a href="https://huggingface.co/jiazhe868">Hugging Face</a><a href="https://www.linkedin.com/in/zhe-jia-phd">LinkedIn</a><a href="https://orcid.org/0000-0003-0652-2646">ORCID</a><a href="mailto:jiazhe868@gmail.com">Email</a><a href="/assets/pdf/CV_Zhe.pdf">CV</a>    </div>
-    <p>Updated November 2026</p>
+    <p>Updated December 2026</p>
   </div>
 </footer>
 
@@ -279,6 +349,6 @@
   <img alt="">
   <p></p>
 </dialog>
-<script src="/static/js/site.js?v=20261120" defer></script>
+<script src="/static/js/site.js?v=20261204" defer></script>
 </body>
 </html>
