@@ -13,7 +13,7 @@ lead: >-
   Sensoformer reads seismograms from whatever set of stations recorded an earthquake and
   returns the magnitude and the focal mechanism in one forward pass. It is pretrained on
   100,000 physics simulations with physics-structured domain randomization, then
-  fine-tuned on 2,435 real earthquakes from Southern California.
+  fine-tuned on real earthquakes from a Southern California catalog of 2,435 events.
 links:
   - label: arXiv 2601.06320
     url: https://arxiv.org/abs/2601.06320
@@ -35,15 +35,15 @@ When a fault slips, seismometers across the region record the waves. The pattern
 
 {{ m.fig('/assets/img/sensoformer/beachball-primer.webp', 'How to read a beachball, and the Kagan angle between two mechanisms.') }}
 
-Every earthquake is recorded by a different, irregular set of stations, from about 10 to more than 80, sometimes all on one side. A single station cannot resolve the mechanism, so the model has to combine information across stations. Reliable labels are scarce: this study uses 2,435 well-constrained events. Physics simulations can supply as many training examples as needed. A model trained on clean simulations reached a median error of 4.37° on simulations and 33.57° on real data, even after fine-tuning on real events. This sim-to-real gap is the main problem Sensoformer addresses. The classical approach solves a separate inversion for every event.
+Every earthquake is recorded by a different, irregular set of stations, from about 10 to more than 80, sometimes all on one side. A single station cannot resolve the mechanism, so the model has to combine information across stations. Reliable labels are scarce: this study uses 2,435 well-constrained events. Physics simulations can supply as many training examples as needed. A model trained on clean simulations reached a median error of 4.37° on simulations and 33.57° on real data, even after a fine-tune on real events. This sim-to-real gap is the main problem Sensoformer addresses. The classical approach solves a separate inversion for every event.
 
 ## The model
 
-Each station becomes one token. Two 1D ResNet towers with separate weights read a 10-second P window and a 10-second S window (three components each, plus their amplitude spectra). A small MLP encodes 20 scalar features, including distance, azimuth, station coordinates, depth, and amplitude ratios. The three outputs are fused into a 128-dimensional station token. Station geometry enters only through these features, and there is no positional encoding, so the model treats the stations as a set.
+Each station becomes one token. Two 1D ResNet towers with separate weights read a 10-second P window and a 10-second S window (three components each, plus their amplitude spectra). A small MLP encodes 20 scalar features such as distance, azimuth, station coordinates, depth, and amplitude ratios. The three outputs are fused into a 128-dimensional station token. Station geometry enters only through these features, and there is no positional encoding, so the model treats the stations as a set.
 
 A three-layer transformer encoder lets every station attend to every other station, with a padding mask for missing ones. Attention pooling combines the station tokens into one event embedding, and two heads predict the magnitude and the five independent components of the normalized moment tensor. The released model has about 2.1M parameters.
 
-{{ m.fig('/assets/img/sensoformer/architecture.webp', '(a) Architecture: P and S towers and a scalar MLP build one token per station, self-attention mixes the stations, and attention pooling feeds the magnitude and moment-tensor heads. (b) Training: pretraining on 100,000 domain-randomized simulations, then fine-tuning all layers on real events.', wide=True) }}
+{{ m.fig('/assets/img/sensoformer/architecture.webp', '(a) Architecture: P and S towers and a scalar MLP build one token per station, self-attention mixes the stations, and attention pooling feeds the magnitude and moment-tensor heads. (b) Training: pretraining on 100,000 domain-randomized simulations, then a fine-tune of all layers on real events.', wide=True) }}
 
 ## Physics-structured domain randomization
 
@@ -53,10 +53,10 @@ The synthetic data are generated with frequency-wavenumber simulations on real s
   ['φ, Earth model', '1D velocity profiles drawn from CRUST1.0 across the region', 'unknown subsurface structure'],
   ['T, distortion', 'travel-time shifts of ±8%, P and S amplitude scaling, synthetic coda', '3D structure and scattering missing from the simulation'],
   ['n, noise', 'more than 50,000 real pre-event noise records from Southern California stations', 'real instrument and site noise'],
-  ['M, masking', 'random subsets of 30 to 50 stations', 'outages and changing network coverage'],
+  ['M, mask', 'random subsets of 30 to 50 stations', 'outages and variable network coverage'],
 ]) }}
 
-Measured on the embeddings, PSDR cuts the distance between simulated and real data (MMD²) from 0.7213 to 0.1566, a 78.3% reduction. The gap shrinks and does not disappear: both values are significant at p = 0.001. Removing any one module makes the fine-tuned model worse. Real noise and waveform distortion matter most.
+In embedding space, PSDR cuts the distance between simulated and real data (MMD²) from 0.7213 to 0.1566, a 78.3% reduction. A gap remains: both values are significant at p = 0.001. The fine-tuned model gets worse when any one module is removed. Real noise and waveform distortion matter most.
 
 {{ m.figrow([
   {'src': '/assets/img/sensoformer/tsne-before.webp', 'caption': '**Before PSDR.** A t-SNE projection of the embeddings: simulated events (blue) and real events (orange) form separate clusters.'},
@@ -100,21 +100,21 @@ I ran the model on every Southern California earthquake of magnitude 2.5 and abo
 
 ## Uncertainty
 
-Conformal prediction gives calibrated intervals on top of the point model: at 90% coverage, ±0.217 in magnitude and a 44.8° ball around the mechanism. A conditional normalizing flow trained on simulations is calibrated in simulation and covers only 37% of real events at nominal 90%. After fine-tuning and conformal recalibration, its coverage is 0.901, and the size of its uncertainty region follows the actual error and the azimuthal gap.
+Conformal prediction gives calibrated intervals on top of the point model: at 90% coverage, ±0.217 in magnitude and a 44.8° ball around the mechanism. A conditional normalizing flow trained on simulations is calibrated in simulation and covers only 37% of real events at nominal 90%. After a fine-tune and conformal recalibration, its coverage is 0.901, and the size of its uncertainty region follows the actual error and the azimuthal gap.
 
 ## What I learned
 
 {{ m.lessons([
-  ('Fine-tuning cannot repair what pretraining did not learn.', 'With the same seed, clean pretraining followed by real fine-tuning gave 33.57° median error and PSDR pretraining gave 19.52°.'),
-  ('Randomize the physics that differs between simulation and reality.', 'Each of the four modules targets one cause of the gap, and removing any of them hurts the real-data error.'),
-  ('Global interaction helps more than local graphs.', 'All-to-all attention beat 5-nearest-neighbor message passing, and adding attention to the local graph (GAT versus GCN) made no significant difference.'),
+  ('A fine-tune cannot repair what pretraining did not learn.', 'With the same seed and the same fine-tune, clean pretraining gave 33.57° median error and PSDR pretraining gave 19.52°.'),
+  ('Randomize the physics that differs between simulation and reality.', 'Each of the four modules targets one cause of the gap, and the real-data error grows when any of them is removed.'),
+  ('Global interaction helps more than local graphs.', 'All-to-all attention beat 5-nearest-neighbor message passing, and attention on the local graph (GAT versus GCN) made no significant difference.'),
   ('Pooled features lose the mechanism.', 'An MLP on pooled inputs predicts magnitude well and the mechanism poorly, because the mechanism lives in how polarity varies with azimuth across stations.'),
-  ('Test small gains with paired statistics.', 'Several architecture changes that looked better on point estimates disappeared under a paired bootstrap, including a geometry attention bias and an orientation loss.'),
+  ('Test small gains with paired statistics.', 'Several architecture changes looked better on point estimates and disappeared under a paired bootstrap. Two of them were a geometry attention bias and an orientation loss.'),
 ]) }}
 
 ## Code, data, and citation
 
-The [code](https://github.com/jiazhe868/Sensoformer) includes training, inference, preprocessing, and every baseline. The [pretrained and fine-tuned weights](https://huggingface.co/jiazhe868/sensoformer) and the [real and synthetic datasets](https://huggingface.co/datasets/jiazhe868/sensoformer-data) are on Hugging Face. Labels come from the Southern California focal mechanism catalog of Yang, Hauksson, and Shearer (2012), with waveforms from the Southern California Earthquake Data Center.
+The [code](https://github.com/jiazhe868/Sensoformer) covers the training runs, inference, the preprocessing steps, and every baseline. The [pretrained and fine-tuned weights](https://huggingface.co/jiazhe868/sensoformer) and the [real and synthetic datasets](https://huggingface.co/datasets/jiazhe868/sensoformer-data) are on Hugging Face. Labels come from the Southern California focal mechanism catalog of Yang, Hauksson, and Shearer (2012), with waveforms from the Southern California Earthquake Data Center.
 
 ```bibtex
 @article{jia2026sensoformer,

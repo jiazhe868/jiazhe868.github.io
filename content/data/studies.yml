@@ -33,7 +33,7 @@ entries:
       On 6 February 2023, two earthquakes of magnitude 7.8 and 7.7 struck southeastern Turkey nine hours apart and caused tens of thousands of deaths in Turkey and Syria. We combined satellite radar and GPS maps of ground motion with seismic records from stations near the faults and around the world. We built models of how the faults slipped and ran physics-based rupture simulations on supercomputers.
 
       The sequence broke at least six fault segments. The magnitude 7.8 began as a magnitude 6.8 rupture on a side fault, moved onto the East Anatolian Fault, and then ran about 300 km along it in both directions over about 90 seconds. The branch toward the southwest started about 10 seconds late. In the simulations, this backward branch became possible only after the rupture running northeast had unclamped and loaded the fault junction. The magnitude 7.7 broke a separate fault system to the north. Its westward rupture ran faster than shear waves, at about 4.5 km/s, and its eastward rupture at about 2.5 km/s.
-    finding: Ruptures jumped between faults and triggered each other across the fault network, growing far larger than the magnitude 7 earthquakes known from the region's history. Hazard models need to allow for such cascades.
+    finding: Ruptures jumped between faults and triggered each other across the fault network. The sequence grew far larger than the magnitude 7 earthquakes known from the region's history. Hazard models need to allow for such cascades.
     images:
       - src: /assets/img/quakes/turkey2023-fig1.webp
         caption: The two earthquakes broke at least six fault segments. Colors on the 3D fault model show how far each part of the fault slipped.
@@ -64,7 +64,7 @@ entries:
     finding: The rupture likely switched from dehydration embrittlement to thermal runaway, where frictional heating weakens the fault. Normally quiet, hot parts of slabs can host large ruptures, so estimates of the largest possible intermediate-depth earthquakes may need revision.
     images:
       - src: /assets/img/quakes/calama2024-fig6.webp
-        caption: The rupture began in the cold core of the sinking plate and stepped down through five patches, crossing the 650 °C line into hotter rock.
+        caption: The rupture began in the cold core of the sinking plate and stepped down through five patches and crossed the 650 °C line into hotter rock.
       - src: /assets/img/quakes/calama2024-fig1.webp
         caption: Earthquakes beneath northern Chile trace the Nazca plate diving under South America.
       - src: /assets/img/quakes/calama2024-fig5.webp
@@ -117,7 +117,7 @@ entries:
       On 12 August 2021, a large earthquake struck near the South Sandwich Islands in the South Atlantic. It was first reported as a magnitude 7.5 at 47 km depth. It then produced a tsunami that reached the Atlantic, Pacific, and Indian Oceans, with waves of about 20 cm on tide gauges more than 10,000 km away. A tsunami that large is expected only from a bigger and shallower earthquake.
 
       We compared magnitudes measured from short-period and long-period seismic waves, and modeled seismograms at periods up to about 500 seconds as a sequence of subevents. The earthquake was a five-part sequence, about 300 km long, that lasted about 260 seconds. Ordinary thrust ruptures at the start and end surrounded a slow subevent of magnitude 8.16 at about 14 km depth. This slow subevent moved south at about 1 km/s for about three minutes. It released more than 70% of the total moment and produced very little short-period shaking.
-    finding: A slow, tsunami-generating rupture was hidden between ordinary ruptures. It explains both the low early magnitudes and the large tsunami, and it shows why tsunami warning needs long-period seismic data.
+    finding: A slow rupture that generated the tsunami was hidden between ordinary ruptures. It explains both the low early magnitudes and the large tsunami, and it shows why tsunami warning needs long-period seismic data.
     images:
       - src: /assets/img/quakes/sandwich2021-fig3a.webp
         caption: The five subevents along the trench. The gray arrow marks the slow subevent E3, which moved about 180 km south.
@@ -250,10 +250,10 @@ entries:
       A rupture often runs mainly in one direction. Stations it runs toward record shorter pulses than stations behind it, similar to the Doppler effect. This is easy to measure for large earthquakes and hard for small ones, whose pulses are brief and smeared by scattering at the high frequencies needed to see them.
 
       The method compares each target earthquake with smaller nearby earthquakes whose waves travel the same paths. It deconvolves the smooth energy envelopes of the shear waves, which are stable at 5 to 10 Hz. We tested it on synthetic data and applied it to 58 magnitude 3.5 to 5.5 earthquakes of the 2019 Ridgecrest sequence. Their rupture directions outline an interlocking network of crossing faults that matches the aftershock locations, and the pattern appears to correlate with spatial differences in stress drop.
-    finding: Energy envelopes make it possible to measure rupture directivity for much smaller earthquakes, which gives many more events for mapping hidden fault structure.
+    finding: Energy envelopes make it possible to measure rupture directivity for much smaller earthquakes, which gives many more events to map hidden fault structure.
     images:
       - src: /assets/img/quakes/directivity2026-fig1.webp
-        caption: A small earthquake on the same path removes path effects from a larger one. Deconvolving energy envelopes (bottom) recovers the source history more cleanly than deconvolving waveforms.
+        caption: A small earthquake on the same path removes path effects from a larger one. The deconvolution of energy envelopes (bottom) recovers the source history more cleanly than the deconvolution of waveforms.
       - src: /assets/img/quakes/directivity2026-fig7.webp
         caption: Arrows show the rupture direction of each analyzed Ridgecrest earthquake (map from the preprint version).
     links:
@@ -271,9 +271,9 @@ entries:
     title: "Bayesian differential moment tensor inversion: Theory and application to the North Korea nuclear tests"
     venue: Geophysical Journal International
     summary: |
-      Seismic waves can tell an underground explosion from an earthquake: an explosion pushes outward in all directions, and an earthquake slips along a fault. Estimating this source description, the moment tensor, normally needs an accurate model of how waves travel through the Earth, and errors in that model blur the answer. North Korea's tests were all set off within a few kilometers of each other, so their waves follow nearly the same paths to each station.
+      Seismic waves can tell an underground explosion from an earthquake: an explosion pushes outward in all directions, and an earthquake slips along a fault. An estimate of this source description, the moment tensor, normally needs an accurate model of how waves travel through the Earth, and errors in that model blur the answer. North Korea's tests were all set off within a few kilometers of each other, so their waves follow nearly the same paths to each station.
 
-      We compared the tests in pairs. Dividing one test's wave amplitudes by another's at the same station cancels most of the shared path and site effects. We measured these ratios for P waves and surface waves and used Bayesian Markov chain Monte Carlo sampling to find all source models consistent with them. For the February 2013, January 2016, and September 2016 tests, the uncertainties shrank substantially. The explosive share came out at 88% to 92%, compared with 44% to 66% in the conventional solutions.
+      We compared the tests in pairs. The ratio of two tests' wave amplitudes at the same station cancels most of the shared path and site effects. We measured these ratios for P waves and surface waves and used Bayesian Markov chain Monte Carlo sampling to find all source models consistent with them. For the February 2013, January 2016, and September 2016 tests, the uncertainties shrank substantially. The explosive share came out at 88% to 92%, compared with 44% to 66% in the conventional solutions.
     finding: Differential measurements between nearby events remove most of the path error and give much sharper source estimates, which helps identify explosions and compare their sizes.
     images:
       - src: /assets/img/quakes/diffmt2022-fig10.webp
@@ -321,9 +321,9 @@ entries:
     venue: Geophysical Research Letters
     summary: >-
       A magnitude 8.8 earthquake struck off Kamchatka about 50 km from the start of the 1952
-      magnitude 9.0 earthquake. Combining global seismic waves with tsunami records, PhD student
-      Junpeng Li and I found that most slip was at moderate to greater depth in the southwest,
-      where few earthquakes had occurred since 1952. Peak slip of about 14 m exceeds the roughly
+      magnitude 9.0 earthquake. PhD student Junpeng Li and I combined global seismic waves with
+      tsunami records. Most slip was at moderate to greater depth in the southwest, where few
+      earthquakes had occurred since 1952. Peak slip of about 14 m exceeds the roughly
       6 m of slip deficit built up since 1952, so the 2025 earthquake released a deeper patch that
       likely stayed locked in 1952.
     links:
@@ -373,9 +373,9 @@ entries:
     image: /assets/img/quakes/tonga2021-fig2.webp
     summary: >-
       About two-thirds of the world's deep earthquakes occur in the Tonga slab. Mantle flow models
-      that follow the region's plate history show a relic slab from the Vanuatu trench colliding
-      with the Tonga slab, folding over it, and steepening it, which reproduces the stresses seen
-      in deep earthquakes. The models imply that the 2018 Fiji doublet broke warm slab rock, which
+      that follow the region's plate history show a relic slab from the Vanuatu trench. It
+      collides with the Tonga slab, folds over it, and steepens it, which reproduces the stresses
+      seen in deep earthquakes. The models imply that the 2018 Fiji doublet broke warm slab rock, which
       supports local slab temperature as the control on deep ruptures.
     links:
       - {label: Paper, url: "https://doi.org/10.1029/2020GL091331"}
@@ -431,7 +431,7 @@ entries:
     summary: >-
       With few nearby stations, waveform fits can match almost equally well over a wide range of
       depths. Rayleigh waves recorded 5 to 15 degrees away have spectral dips that shift with source
-      depth. Fitting them together with local waveforms gave depths of 8 km for the 2008 Wells,
+      depth. A joint fit of these dips and local waveforms gave depths of 8 km for the 2008 Wells,
       Nevada, earthquake and 32 km for a 2013 outer-rise earthquake off Japan, both confirmed by
       teleseismic depth phases.
     links:
@@ -468,7 +468,7 @@ entries:
     summary: >-
       CAPjoint fits local and teleseismic waveforms together to find the fault mechanism, depth,
       and magnitude of moderate earthquakes recorded by few stations. For the 2008 Wells, Nevada,
-      earthquake it found Mw 6.06 at 8.6 km depth. Adding a single local station to four
+      earthquake it found Mw 6.06 at 8.6 km depth. A single local station added to four
       teleseismic stations brought the result close to the solution from many stations.
     links:
       - {label: Paper, url: "https://doi.org/10.1785/0220140167"}
@@ -484,8 +484,8 @@ entries:
     venue: Earthquake Science
     image: /assets/img/quakes/lushan2013-fig5.webp
     summary: >-
-      Catalogs miss many aftershocks in the first hours after a large earthquake. Detecting them
-      in 24 hours of continuous data from one station 30 km away found 734 aftershocks, against
+      Catalogs miss many aftershocks in the first hours after a large earthquake. A search of
+      24 hours of continuous data from one station 30 km away found 734 aftershocks, against
       372 in the national catalog. The aftershock rate stayed nearly flat for about 8,000 seconds
       before the usual Omori decay began.
     links:

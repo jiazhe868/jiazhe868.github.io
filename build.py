@@ -194,7 +194,7 @@ def serve(port):
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(OUT))
     socketserver.TCPServer.allow_reuse_address = True
     with socketserver.TCPServer(("", port), handler) as httpd:
-        print(f"Serving _site/ at http://localhost:{port} (Ctrl+C to stop)")
+        print(f"Preview of _site/ at http://localhost:{port} (Ctrl+C to stop)")
         httpd.serve_forever()
 
 

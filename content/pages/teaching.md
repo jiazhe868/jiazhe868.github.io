@@ -4,8 +4,10 @@ permalink: /teaching/
 template: page.html
 eyebrow: Teaching
 heading: Teaching and mentoring
-description: Courses taught and students mentored by Zhe Jia at UT Austin, UC San Diego, Caltech, and USTC.
-lead: Courses I teach and have taught, and the students and postdocs I work with.
+description: >-
+  Zhe Jia teaches seismology courses at UT Austin and mentors students and postdocs. This page
+  lists the courses and the mentees, with earlier courses at UC San Diego, Caltech, and USTC.
+lead: This page lists the courses I teach and have taught, and the students and postdocs I work with.
 ---
 
 ## Courses
@@ -28,7 +30,7 @@ lead: Courses I teach and have taught, and the students and postdocs I work with
   ['Mechanics (USTC)', '2014–15'],
 ], num_cols=[1]) }}
 
-## Mentoring
+## Students and postdocs
 
 <div class="cards-2" markdown="1">
 <div markdown="1">
@@ -54,7 +56,7 @@ lead: Courses I teach and have taught, and the students and postdocs I work with
 
 I also serve on the PhD advisory committees of McKenzie Carlson, Sujith Swaminadhan, and Trevor Brooks.
 
-## Organizing
+## Seminars and sessions
 
 - UT Institute for Geophysics Seminar Series, 2025–26
 - Session convener, Seismological Society of America Annual Meeting, 2024 and 2025

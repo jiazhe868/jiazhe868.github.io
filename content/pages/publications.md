@@ -4,9 +4,10 @@ permalink: /publications/
 template: publications.html
 eyebrow: Publications
 heading: Publications
-description: Peer-reviewed papers, preprints, and thesis of Zhe Jia, with PDFs, code, and plain-language summaries.
+description: This page lists the peer-reviewed papers, preprints, and thesis of Zhe Jia, with PDFs, code, and plain-language summaries.
 lead: >-
-  Papers on earthquake source physics, Earth structure, and machine learning, newest first.
+  This page lists my papers on earthquake source physics, Earth structure, and machine
+  learning, newest first.
   Most entries link to a PDF and to a plain-language summary. An asterisk (\*) marks a student or
   postdoc I mentored.
 links:

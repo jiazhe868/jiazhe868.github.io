@@ -5,7 +5,7 @@ template: page.html
 eyebrow: Curriculum vitae
 heading: Curriculum vitae
 description: Curriculum vitae of Zhe Jia.
-lead: Appointments, education, publications, grants, talks, teaching, and service.
+lead: The CV lists my appointments, education, publications, grants, talks, courses, and service.
 links:
   - {label: Download PDF, url: /assets/pdf/CV_Zhe.pdf, icon: download}
 ---
