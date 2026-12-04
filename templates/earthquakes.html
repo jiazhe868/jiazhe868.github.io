@@ -45,7 +45,7 @@
           {% endif %}
         </figure>
         <div class="study-body">
-          <div class="when"><span class="chip chip--accent">{{ s.when }}</span>{% for b in s.badges or [] %}<span class="chip">{{ b }}</span>{% endfor %}</div>
+          <div class="when"><span class="date">{{ s.when }}</span>{% for b in s.badges or [] %}<span class="chip">{{ b }}</span>{% endfor %}</div>
           <h2>{{ s.event }}</h2>
           <p class="ref">{{ s.authors | mdi }} ({{ s.year }}). {{ s.title }}. <i>{{ s.venue }}</i>.</p>
           <div class="summary">{{ s.summary | md }}</div>

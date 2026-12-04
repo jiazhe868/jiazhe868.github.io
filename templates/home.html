@@ -59,34 +59,37 @@
       <h2>{{ s.title }}</h2>
       <p>{{ s.text | mdi }}</p>
     </div>
-    <div class="stages">
+    <ol class="stages">
       {% for st in s.stages %}
-      <article class="stage">
-        <span class="label">{{ st.label }}</span>
-        <h3>{{ st.title }}</h3>
-        <div class="repo">{{ st.repo }}</div>
-        <a class="thumb zoom" href="{{ st.image }}" data-caption="{{ st.image_caption }}"><img src="{{ st.image }}" alt="{{ st.image_caption }}" loading="lazy"></a>
-        <p>{{ st.text | mdi }}</p>
+      <li class="stage">
+        <div>
+          <span class="label">{{ st.label }}</span>
+          <h3><a href="{{ st.url }}">{{ st.title }}</a></h3>
+          <div class="repo">{{ st.repo }}</div>
+        </div>
+        <div>
+          <p>{{ st.text | mdi }}</p>
+          <div class="links">
+            {% for l in st.links %}<a href="{{ l.url }}">{{ icon(l.icon or 'external') }}{{ l.label }}</a>{% endfor %}
+          </div>
+        </div>
         <dl class="kv">
           {% for k, v in st.facts %}<div><dt>{{ k }}</dt><dd>{{ v | mdi }}</dd></div>{% endfor %}
         </dl>
-        <div class="links">
-          {% for l in st.links %}<a href="{{ l.url }}">{{ icon(l.icon or 'external') }}{{ l.label }}</a>{% endfor %}
-        </div>
-      </article>
+      </li>
       {% endfor %}
-    </div>
+    </ol>
     <div class="section-foot"><a class="arrow-link" href="{{ s.more.url }}">{{ s.more.label }}{{ icon('arrow') }}</a></div>
   </div>
 </section>
 
 {# ---------------- features ---------------- #}
 {% for f in page.features %}
-<section class="section{{ ' section--alt' if loop.index is odd }}" id="{{ f.id }}">
+<section class="section" id="{{ f.id }}">
   <div class="wrap">
     <div class="feature{{ ' feature--flip' if f.flip }}">
       <figure class="feature-media">
-        <a class="frame zoom" href="{{ f.image }}" data-caption="{{ f.image_caption }}" style="display:block"><img src="{{ f.image }}" alt="{{ f.image_caption }}" loading="lazy"></a>
+        <a class="frame zoom" href="{{ f.image }}" data-caption="{{ f.image_caption }}"><img src="{{ f.image }}" alt="{{ f.image_caption }}" loading="lazy"></a>
         <figcaption>{{ f.image_caption }}</figcaption>
       </figure>
       <div class="feature-body">
@@ -128,20 +131,41 @@
   </div>
 </section>
 
-{# ---------------- about + news ---------------- #}
-<section class="section section--alt" id="about">
+{# ---------------- repository index ---------------- #}
+{% set c = page.code %}
+<section class="section" id="code">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="label">{{ c.label }}</span>
+      <h2>{{ c.title }}</h2>
+      <p>{{ c.text | mdi }}</p>
+    </div>
+    <ul class="repos">
+      {% for r in c.repos %}
+      <li>
+        <a class="name" href="{{ r.url }}">{{ r.name }}</a>
+        <p>{{ r.text | mdi }}</p>
+        <span class="area">{{ r.area }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ---------------- about and news ---------------- #}
+<section class="section" id="about">
   <div class="wrap two-col">
     <div>
-      <div class="section-head" style="margin-bottom: 20px">
+      <div class="section-head section-head--tight">
         <span class="label">About</span>
         <h2>{{ page.about_title }}</h2>
       </div>
       <div class="prose">{{ content }}</div>
     </div>
     <div id="news">
-      <div class="section-head" style="margin-bottom: 20px">
+      <div class="section-head section-head--tight">
         <span class="label">News</span>
-        <h2>Recent</h2>
+        <h2>{{ page.news_title }}</h2>
       </div>
       <ul class="news">
         {% for n in data.news[:page.news_limit] %}

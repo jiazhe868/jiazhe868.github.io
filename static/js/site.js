@@ -5,18 +5,6 @@
   var root = document.documentElement;
   root.classList.add("js");
 
-  /* ---- theme toggle (the initial theme is set inline in <head>) ---- */
-  var toggle = document.querySelector(".theme-toggle");
-  if (toggle) {
-    toggle.addEventListener("click", function () {
-      var dark = root.getAttribute("data-theme") === "dark" ||
-        (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
-      var next = dark ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("theme", next); } catch (e) { /* storage unavailable */ }
-    });
-  }
-
   /* ---- header border once the page scrolls ---- */
   var header = document.querySelector(".site-header");
   if (header) {

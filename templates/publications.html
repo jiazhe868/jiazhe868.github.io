@@ -21,7 +21,7 @@
 
     <div class="pub-tools">
       <input class="pub-search" type="search" placeholder="Search titles, authors, venues" aria-label="Search publications">
-      <span class="pub-count muted mono" style="font-size: 13px">{{ data.publications | length }} papers</span>
+      <span class="pub-count muted mono">{{ data.publications | length }} papers</span>
     </div>
 
     {% for year, group in data.publications | groupby('year') | reverse %}
@@ -34,7 +34,7 @@
           <div class="pub-authors">{{ p.authors | mdi }}</div>
           <div class="pub-venue"><i>{{ p.venue }}</i>{% if p.details %}, {{ p.details }}{% endif %}</div>
           <div class="pub-meta">
-            {% for b in p.badges or [] %}<span class="chip chip--accent">{{ b }}</span>{% endfor %}
+            {% for b in p.badges or [] %}<span class="chip chip--solid">{{ b }}</span>{% endfor %}
             {% if p.pdf %}<a href="{{ p.pdf }}">{{ icon('file') }}PDF</a>{% endif %}
             {% if p.doi %}<a href="https://doi.org/{{ p.doi }}">{{ icon('external') }}DOI</a>{% endif %}
             {% if p.url and p.doi %}<a href="{{ p.url }}">{{ icon('external') }}Preprint</a>{% endif %}
